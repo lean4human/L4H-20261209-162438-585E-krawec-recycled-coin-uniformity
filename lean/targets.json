@@ -24,6 +24,30 @@
           "value": "该猜想为可能产生非均匀时间平均分布的参数提出了一个有限例外集合，并要求其余参数对原点处任意归一化硬币初态都产生均匀极限。对实参数区间的量化将论文中网格上的数值观察推广到连续参数族。"
         }
       },
+      "review": {
+        "boundary_cases": "Size two lies in the domain. On the one-vertex cycle, the unique position has full mass by unitarity. The parameter zero lies in the interval but is excluded, and eight lies outside the half-open interval. The atTop limit uses times beyond the finite value at T = 0.",
+        "correspondence": {
+          "conclusion": "At each residue class n, the limit of the position-probability averages over steps 1 through T equals the real number 1/d.",
+          "correspondence": "The target uses the down/up order, reads shifted amplitudes at the predecessor, iterates the same step U and uses Tendsto atTop to express the requested limit.",
+          "definitions": "The controlled flip, second-coin shift and swap follow eqs. (3)–(6). The origin-supported initial state comes before eq. (12) and the marginal follows eq. (7).",
+          "hypotheses": "The cycle size is an integer at least two. For that size the real φ lies in [0,8) outside the applicable exception set, and the arbitrary four-component coin at the origin has norm one.",
+          "reviewer": "site-review-QB48_KjfrZl6lUxnaaNvwN38B0mjbCVpQjSA4811wvk",
+          "scope": "The positive universal claim combines the two divisibility regimes of the paper. The finite grid and four example initial states describe the numerical evidence. The fixed 12-cycle result refutes the conjunction of the regimes.",
+          "source_statement": "The conjecture is posed in §III.B, p. 12, and explicitly left open in §IV, p. 18, of arXiv:1411.6298v1. Eq. (8) specifies the limiting distribution."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own walk, marginal and average. The separate solution imports Target and the TrureTuring module pinned at the SHA in the first line of Solution.lean.",
+        "domains": "Cycle sizes and times use natural numbers, positions use ZMod d, and the coin labels use pairs of elements of Fin 2. Complex coin vectors, real parameters and real probability limits appear in their respective binders.",
+        "evidence": {
+          "audit_sha256": "ef116c3c76beec1e9451e675f3da8c03122574a20de0a5775445e952f09fb024",
+          "owner_pull_request": 1,
+          "proposal_sha256": "978840a9fb0b97e0eb3b4da28ca0d52c4b3ebd9d38413ce41a2909efa96b8fb5"
+        },
+        "nonvacuity": "Both divisibility regimes are populated by d = 2 and d = 12. Parameter 1/2 avoids both exceptional sets and a computational-basis coin has norm one at the origin.",
+        "preparer": "site-publication-5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
+        "reviewer": "site-review-QB48_KjfrZl6lUxnaaNvwN38B0mjbCVpQjSA4811wvk",
+        "source_sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7",
+        "target_digest": "ba1983b2b09609e78b4711ea916976745acccf2117c71ee5cc52b64ca283df12"
+      },
       "source": {
         "authors": [
           "Walter O. Krawec"
@@ -34,7 +58,7 @@
         "revision": "5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
         "sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba1983b2b09609e78b4711ea916976745acccf2117c71ee5cc52b64ca283df12"
     }
   }

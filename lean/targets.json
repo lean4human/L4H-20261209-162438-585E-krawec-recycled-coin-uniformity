@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162438-585E-krawec-recycled-coin-uniformity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $d\\ge 2$, define\n$$E_d=\\begin{cases}\n\\{0,1,2,4,5,6\\}, & 12\\mid d,\\\\\n\\{0,2,4,6\\}, & 12\\nmid d.\n\\end{cases}$$\nDecide whether the following equality holds for every such $d$, every real $\\phi\\in[0,8)\\setminus E_d$, every normalized initial two-coin state $\\alpha$ at position $0$, and every vertex $n$.\n\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_{\\phi,\\alpha}(n,t)=\\frac{1}{d}$$",
+          "title": "Krawec’s uniformity conjecture for the recycled-coin quantum walk on a cycle",
+          "value": "The conjecture proposes a finite set of parameters outside which the long-time position distribution would be uniform, independently of the normalized coin state used at the origin. The quantifier over the real interval extends the paper’s numerical observations on a grid to the continuous walk family."
+        },
+        "zh": {
+          "statement": "对每个 $d\\ge 2$，定义\n$$E_d=\\begin{cases}\n\\{0,1,2,4,5,6\\}, & 12\\mid d,\\\\\n\\{0,2,4,6\\}, & 12\\nmid d.\n\\end{cases}$$\n判断下式是否对每个这样的 $d$、每个实参数 $\\phi\\in[0,8)\\setminus E_d$、每个从位置 $0$ 出发的归一化双硬币初态 $\\alpha$ 和每个顶点 $n$，都成立。\n\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_{\\phi,\\alpha}(n,t)=\\frac{1}{d}$$",
+          "title": "Krawec 的环上循环复用硬币量子游走均匀性猜想",
+          "value": "该猜想为可能产生非均匀时间平均分布的参数提出了一个有限例外集合，并要求其余参数对原点处任意归一化硬币初态都产生均匀极限。对实参数区间的量化将论文中网格上的数值观察推广到连续参数族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Walter O. Krawec"
+        ],
+        "locator": "§IV, p. 18, paragraph ending “we leave the proof as an open problem.” §III.B, p. 12, paragraph beginning “Our next observation, and perhaps most interesting,” gives the two exceptional sets, the initial-state quantifier and the numerical test range.",
+        "path": "README.md",
+        "prior_credit": "Walter O. Krawec posed the conjecture in arXiv:1411.6298v1. TrureTuring’s cited Lean declaration refutes the full universal claim on a 12-cycle with a nonexceptional parameter in (0,1) and a basis coin whose limiting return probability exceeds 1/12.",
+        "revision": "5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
+        "sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7"
+      },
+      "state": "preparing",
+      "target_digest": "ba1983b2b09609e78b4711ea916976745acccf2117c71ee5cc52b64ca283df12"
+    }
+  }
 }

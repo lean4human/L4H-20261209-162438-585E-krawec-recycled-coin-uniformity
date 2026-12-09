@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex cycle mentioned in Theorems 1 and 2 is omitted by the d ≥ 2 convention. Its single position has unit mass by unitarity.",
+      "clause": "cycle-and-coin-basis",
+      "conclusion": "Each cycle vertex receives its own limiting equality and the coincidence of the two neighbors at d = 2 is handled by reduction modulo d.",
+      "definitions": "Vertices use ZMod d. The ordered down/up coin basis identifies each coin with Fin 2 and the pair with Fin 2 × Fin 2.",
+      "dependencies": "Mathlib provides natural numbers, residue rings, finite indices and complex numbers for the state space.",
+      "hypotheses": "The binder requires 2 ≤ d and the amplitudes are complex. Both structures agree with §II.B and the numerical range beginning at d = 2.",
+      "nonvacuity": "Both size 2 and size 12 are in the binder, so the two cases of divisibility by twelve each have an admissible size.",
+      "quantifiers": "The outer binder ranges over natural cycle sizes and the inner vertex binder ranges over all residue classes modulo that size.",
+      "scope_and_credit": "Krawec specifies two coins and a d-cycle in §II.B, pp. 3–4. The chosen minimum follows the tested range in §III.B, p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The localized state can be any normalized superposition, including a single basis coin or a normalized state supported on several coins.",
+      "clause": "normalized-origin-state",
+      "conclusion": "The probability and time average used by the target are computed from precisely this tensor product of the origin ket and the coin vector.",
+      "definitions": "The initial function has coefficient α c at n = 0 and zero elsewhere. Its unitCoin predicate at lines 47–48 sums all four squared moduli.",
+      "dependencies": "Complex.normSq gives the squared modulus and the Finset sum ranges over the four pairs of finite coin indices.",
+      "hypotheses": "The initial walker is localized at position zero, and the sum of the coin weights is one. Neither condition restricts the coin phases.",
+      "nonvacuity": "The vector with coefficient one at the down/down basis element and zero at the other three elements satisfies the normalization.",
+      "quantifiers": "Every normalized vector of four complex amplitudes is permitted after the cycle size and real memory parameter are chosen.",
+      "scope_and_credit": "The state at position zero is specified immediately before eq. (12), p. 7. The four named initial vectors are examples tested in §III.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At φ = 0 both controls select the Hadamard angle. The angle dependence is defined even for exceptional parameters excluded from the conjecture.",
+      "clause": "controlled-coin",
+      "conclusion": "The output sums the input second-coin index against the selected matrix row, holding the position and first coin fixed.",
+      "definitions": "Index zero means down and index one means up. The real matrix entries are cos θ, sin θ, sin θ and −cos θ in row order.",
+      "dependencies": "The matrix is real and its coefficients are embedded in ℂ when acting on complex amplitudes.",
+      "hypotheses": "The first coin sets the angle to π/4 for down or π(1+φ)/4 for up. The selected matrix acts on the second coin.",
+      "nonvacuity": "Every eligible real φ determines both matrices on a two-dimensional coin, and their columns are orthonormal by the trigonometric identity.",
+      "quantifiers": "For each real parameter and each fixed position and first-coin component, the operator acts on the two second-coin amplitudes.",
+      "scope_and_credit": "Krawec’s eqs. (3) and (4) on p. 3 give the matrix and its conditional action. The final claim concerns repetitions of the full composite step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 both directions lead to the same adjacent vertex, while the two coin labels still remain separate in the amplitude function.",
+      "clause": "shift-swap-step",
+      "conclusion": "The Lean composition applies coinFlip first, then shift, then swap. It sends a down basis position left and an up basis position right.",
+      "definitions": "For down, an output amplitude at n is read at n + 1. For up it is read at n − 1. The swap exchanges the two coin indices.",
+      "dependencies": "The position predecessor uses addition and negation in ZMod d. The remaining operations use function application on ordered coin pairs.",
+      "hypotheses": "The second coin after the flip controls the shift, with all position arithmetic in ZMod d. The swap follows the shift.",
+      "nonvacuity": "The shift and swap are permutations of the finite basis, so the composite acts on each basis state as well as on arbitrary superpositions.",
+      "quantifiers": "The shift and swap act linearly on all position and coin amplitudes, for each cycle size, parameter and choice of input state.",
+      "scope_and_credit": "The shift is described on p. 4 before eq. (5). Eqs. (5) and (6) give Krawec’s swap and ordered single-step composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the marginal is one at the origin and zero elsewhere for a normalized coin. The Cesàro average starts at t = 1.",
+      "clause": "position-probability",
+      "conclusion": "The resulting real marginal is the p(n,t,φ;ψ₀) in eq. (7) and is the quantity used in the Cesàro sum.",
+      "definitions": "Each of the four amplitudes at n after iteration contributes its squared complex modulus. The sum traces out both coin indices.",
+      "dependencies": "Function iteration gives U to the t-th power and Complex.normSq represents the probability contribution of each component.",
+      "hypotheses": "The iterate starts with the origin-supported initial function, and the step operator uses the same real φ throughout.",
+      "nonvacuity": "The probability is defined for every natural time, including t = 1, and can be evaluated for the origin and every other vertex.",
+      "quantifiers": "For every vertex and every natural time, the probability is defined from the walk iterated that many times from the normalized initial state.",
+      "scope_and_credit": "The marginal is Krawec’s eq. (7), §III, p. 4. The same initial-state convention is fixed before eq. (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to both exceptional sets and eight is outside the interval. Parameters one and five remain eligible when twelve does not divide d.",
+      "clause": "exceptional-parameters",
+      "conclusion": "The exclusions specify which parameters enter the universal equality. Uniformity at an excluded parameter is outside that equality obligation.",
+      "definitions": "When 12 divides d, E_d is {0,1,2,4,5,6}. For the other sizes E_d is {0,2,4,6}.",
+      "dependencies": "Lean tests divisibility in the natural numbers and interprets the finite exceptional literals as members of Set ℝ.",
+      "hypotheses": "The interval is lower-closed and upper-open. In addition to membership in Set.Ico 0 8, line 53 requires nonmembership in exceptional d.",
+      "nonvacuity": "The real parameter 1/2 lies in the admissible interval and outside both exceptional sets, so each divisibility case has eligible parameters.",
+      "quantifiers": "For each cycle size in the domain, the statement quantifies over all real parameters of its allowed interval outside its own exceptional set.",
+      "scope_and_credit": "The two lists and the any-initial-state wording occur in §III.B, p. 12, and §IV, p. 18. The four-state grid supplies empirical evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real denominator d is positive. The finite average at T = 0 is totalized by Lean, and the atTop limit depends on positive times.",
+      "clause": "universal-cesaro-limit",
+      "conclusion": "Tendsto along atTop with neighborhood target 1/(d : ℝ) asserts existence of the limit with the stated value at every vertex.",
+      "definitions": "The average divides by the real value of T and evaluates p at t + 1 for t in range T, giving exactly time indices 1 through T.",
+      "dependencies": "The formalization uses the preceding walk definitions, a finite sum and Mathlib’s natural atTop and real neighborhood filters.",
+      "hypotheses": "The target imposes the cycle-size bound, interval and exception conditions and the norm-one origin coin. These conditions exhaust the frozen hypotheses.",
+      "nonvacuity": "The admissible example d = 2, φ = 1/2 and the down/down basis coin supplies concrete inputs to the universally quantified assertion.",
+      "quantifiers": "For every d ≥ 2, every eligible real φ, every normalized initial coin and every vertex, the natural-indexed average must tend to 1/d.",
+      "scope_and_credit": "Eq. (8) is the paper’s averaging convention. Krawec leaves the uniformity conjecture open in v1, and the fixed TrureTuring result supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "978840a9fb0b97e0eb3b4da28ca0d52c4b3ebd9d38413ce41a2909efa96b8fb5",
+  "repository": "lean4human/L4H-20261209-162438-585E-krawec-recycled-coin-uniformity",
+  "reviewer_operation": "site-review-QB48_KjfrZl6lUxnaaNvwN38B0mjbCVpQjSA4811wvk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean jointly specify the cycle and two-coin basis, localized normalized states, controlled step, position marginal, real parameter interval, both exceptional sets and the universal Cesàro limit. I compared each obligation to the model in §II.B, eqs. (3)–(8), the initialization immediately before eq. (12), and the conjecture in §§III.B and IV of arXiv:1411.6298v1. The paper’s grid of four initial coins, sizes 2 through 300 and φ = m/10 is numerical evidence for the continuous claim. The single-vertex convention gives the trivial unit-position distribution. The separate statistical-distance, odd-cycle and mixing-time questions have their own hypotheses and conclusions. The source supplies the conjecture, and the fixed TrureTuring result supplies its later disproof.",
+  "source_digest": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the cycle have integer size $d\\ge 2$, with vertices $n\\in\\mathbb Z/d\\mathbb Z$. Each of the two coins has ordered basis $(\\downarrow,\\uparrow)$.",
+      "id": "cycle-and-coin-basis",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ φ : ℝ, φ ∈ Set.Ico 0 8 → φ ∉ KrawecRecycledCoin.exceptional d →\n      ∀ α : Fin 2 × Fin 2 → ℂ, KrawecRecycledCoin.unitCoin α →\n        ∀ n : ZMod d,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start at position $0$ with an arbitrary two-coin state $\\alpha$, where $\\sum_{i,j\\in\\{\\downarrow,\\uparrow\\}}|\\alpha_{ij}|^2=1$.",
+      "id": "normalized-origin-state",
+      "lean_fragment": "def KrawecRecycledCoin.initial {d : ℕ} (α : Fin 2 × Fin 2 → ℂ) :\n    ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => if n = 0 then α c else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One step $U_\\phi$ first applies $C(\\pi/4)$ to the second coin if the first coin is $\\downarrow$, and $C(\\pi(1+\\phi)/4)$ if it is $\\uparrow$. The coin matrix is\n$$C(\\theta)=\\begin{pmatrix}\\cos\\theta & \\sin\\theta\\\\\\sin\\theta & -\\cos\\theta\\end{pmatrix}$$",
+      "id": "controlled-coin",
+      "lean_fragment": "noncomputable def KrawecRecycledCoin.angle (φ : ℝ) (i : Fin 2) : ℝ :=\n  if i = 0 then Real.pi / 4 else Real.pi * (1 + φ) / 4\n\n/-- The real coin matrix in equation (3), in the order down, up. -/\nnoncomputable def KrawecRecycledCoin.coin (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n\nnoncomputable def KrawecRecycledCoin.coinFlip {d : ℕ} (φ : ℝ)\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ∑ b : Fin 2,\n    (KrawecRecycledCoin.coin (KrawecRecycledCoin.angle φ c.1) c.2 b : ℂ) * ψ n (c.1, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Next, the second coin shifts the position by $-1$ for $\\downarrow$ and by $+1$ for $\\uparrow$, modulo $d$. Finally, the two coins are swapped. The rules extend linearly to all states.",
+      "id": "shift-swap-step",
+      "lean_fragment": "def KrawecRecycledCoin.shift {d : ℕ}\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ψ (n + (if c.2 = 0 then 1 else -1)) c\n\ndef KrawecRecycledCoin.swap {d : ℕ}\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ψ n (c.2, c.1)\n\nnoncomputable def KrawecRecycledCoin.U {d : ℕ} (φ : ℝ)\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  KrawecRecycledCoin.swap (KrawecRecycledCoin.shift (KrawecRecycledCoin.coinFlip φ ψ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_{\\phi,\\alpha}(n,t)$ for the probability of measuring position $n$ after $t$ steps, obtained by summing the squared moduli of the four coin amplitudes at $n$.",
+      "id": "position-probability",
+      "lean_fragment": "noncomputable def KrawecRecycledCoin.p {d : ℕ} (φ : ℝ) (α : Fin 2 × Fin 2 → ℂ)\n    (n : ZMod d) (t : ℕ) : ℝ :=\n  ∑ c : Fin 2 × Fin 2, Complex.normSq\n    (((KrawecRecycledCoin.U φ)^[t]) (KrawecRecycledCoin.initial (d := d) α) n c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $d\\ge 2$, define\n$$E_d=\\begin{cases}\n\\{0,1,2,4,5,6\\}, & 12\\mid d,\\\\\n\\{0,2,4,6\\}, & 12\\nmid d.\n\\end{cases}$$\nDecide whether the following equality holds for every such $d$, every real $\\phi\\in[0,8)\\setminus E_d$, every normalized initial two-coin state $\\alpha$ at position $0$, and every vertex $n$.",
+      "id": "exceptional-parameters",
+      "lean_fragment": "def KrawecRecycledCoin.exceptional (d : ℕ) : Set ℝ :=\n  if 12 ∣ d then {0, 1, 2, 4, 5, 6} else {0, 2, 4, 6}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decide whether the following equality holds for every such $d$, every real $\\phi\\in[0,8)\\setminus E_d$, every normalized initial two-coin state $\\alpha$ at position $0$, and every vertex $n$.\n\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_{\\phi,\\alpha}(n,t)=\\frac{1}{d}$$",
+      "id": "universal-cesaro-limit",
+      "lean_fragment": "/-- The finite Cesàro average in equation (8), over times 1 through T. -/\nnoncomputable def KrawecRecycledCoin.avg {d : ℕ} (φ : ℝ) (α : Fin 2 × Fin 2 → ℂ)\n    (n : ZMod d) (T : ℕ) : ℝ :=\n  (∑ t ∈ Finset.range T, KrawecRecycledCoin.p φ α n (t + 1)) / (T : ℝ)\n\ndef KrawecRecycledCoin.exceptional (d : ℕ) : Set ℝ :=\n  if 12 ∣ d then {0, 1, 2, 4, 5, 6} else {0, 2, 4, 6}\n\ndef KrawecRecycledCoin.unitCoin (α : Fin 2 × Fin 2 → ℂ) : Prop :=\n  (∑ c : Fin 2 × Fin 2, Complex.normSq (α c)) = 1\n\n/-- Krawec's uniformity conjecture in §III.B and §IV. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ φ : ℝ, φ ∈ Set.Ico 0 8 → φ ∉ KrawecRecycledCoin.exceptional d →\n      ∀ α : Fin 2 × Fin 2 → ℂ, KrawecRecycledCoin.unitCoin α →\n        ∀ n : ZMod d,\n          Filter.Tendsto (KrawecRecycledCoin.avg φ α n) Filter.atTop\n            (nhds (1 / (d : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the exact universal uniformity claim for continuous memory parameters, all normalized two-coin states localized at zero, and all vertices of every cycle of size at least two. The fixed result refutes that claim with a return-probability limit on a 12-cycle.",
+      "credit": "Walter O. Krawec posed the conjecture in arXiv:1411.6298v1, §§III.B and IV. The formal refutation is TrureTuring’s KrawecRecycledCoinNonUniformity.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "A real memory parameter controls a recycled two-coin quantum walk on a cycle. Krawec’s computations suggest that a finite list of parameters may account for the nonuniform limiting position distributions.",
+      "statement": "For each $d\\ge 2$, define\n$$E_d=\\begin{cases}\n\\{0,1,2,4,5,6\\}, & 12\\mid d,\\\\\n\\{0,2,4,6\\}, & 12\\nmid d.\n\\end{cases}$$\nDecide whether the following equality holds for every such $d$, every real $\\phi\\in[0,8)\\setminus E_d$, every normalized initial two-coin state $\\alpha$ at position $0$, and every vertex $n$.\n\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_{\\phi,\\alpha}(n,t)=\\frac{1}{d}$$",
+      "title": "Krawec’s uniformity conjecture for the recycled-coin quantum walk on a cycle"
+    },
+    "zh": {
+      "contribution": "冻结目标把连续参数、位置零处任意归一化双硬币态及环上所有顶点的均匀性写成一个全称命题。固定上游声明用 12 顶点环上的返回位置概率极限否证该命题。",
+      "credit": "Walter O. Krawec 在 arXiv:1411.6298v1 第 III.B 和 IV 节提出该猜想。Lean 否证归于 TrureTuring 在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 KrawecRecycledCoinNonUniformity.result。",
+      "motivation": "实数记忆参数控制环上循环复用双硬币量子游走的硬币翻转。Krawec 的数值计算提示，时间平均位置分布的非均匀现象可能只发生在有限多个参数处。",
+      "statement": "对每个 $d\\ge 2$，定义\n$$E_d=\\begin{cases}\n\\{0,1,2,4,5,6\\}, & 12\\mid d,\\\\\n\\{0,2,4,6\\}, & 12\\nmid d.\n\\end{cases}$$\n判断下式是否对每个这样的 $d$、每个实参数 $\\phi\\in[0,8)\\setminus E_d$、每个从位置 $0$ 出发的归一化双硬币初态 $\\alpha$ 和每个顶点 $n$，都成立。\n\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\sum_{t=1}^{T}p_{\\phi,\\alpha}(n,t)=\\frac{1}{d}$$",
+      "title": "Krawec 的环上循环复用硬币量子游走均匀性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162438-585E-krawec-recycled-coin-uniformity",
+  "review_scope": {
+    "boundary_cases": "Size two lies in the domain. On the one-vertex cycle, the unique position has full mass by unitarity. The parameter zero lies in the interval but is excluded, and eight lies outside the half-open interval. The atTop limit uses times beyond the finite value at T = 0.",
+    "correspondence": {
+      "conclusion": "At each residue class n, the limit of the position-probability averages over steps 1 through T equals the real number 1/d.",
+      "correspondence": "The target uses the down/up order, reads shifted amplitudes at the predecessor, iterates the same step U and uses Tendsto atTop to express the requested limit.",
+      "definitions": "The controlled flip, second-coin shift and swap follow eqs. (3)–(6). The origin-supported initial state comes before eq. (12) and the marginal follows eq. (7).",
+      "hypotheses": "The cycle size is an integer at least two. For that size the real φ lies in [0,8) outside the applicable exception set, and the arbitrary four-component coin at the origin has norm one.",
+      "reviewer": "site-review-QB48_KjfrZl6lUxnaaNvwN38B0mjbCVpQjSA4811wvk",
+      "scope": "The positive universal claim combines the two divisibility regimes of the paper. The finite grid and four example initial states describe the numerical evidence. The fixed 12-cycle result refutes the conjunction of the regimes.",
+      "source_statement": "The conjecture is posed in §III.B, p. 12, and explicitly left open in §IV, p. 18, of arXiv:1411.6298v1. Eq. (8) specifies the limiting distribution."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own walk, marginal and average. The separate solution imports Target and the TrureTuring module pinned at the SHA in the first line of Solution.lean.",
+    "domains": "Cycle sizes and times use natural numbers, positions use ZMod d, and the coin labels use pairs of elements of Fin 2. Complex coin vectors, real parameters and real probability limits appear in their respective binders.",
+    "nonvacuity": "Both divisibility regimes are populated by d = 2 and d = 12. Parameter 1/2 avoids both exceptional sets and a computational-basis coin has norm one at the origin.",
+    "preparer": "site-publication-5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
+    "reviewer": "site-review-QB48_KjfrZl6lUxnaaNvwN38B0mjbCVpQjSA4811wvk",
+    "source_sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7",
+    "target_digest": "ba1983b2b09609e78b4711ea916976745acccf2117c71ee5cc52b64ca283df12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Walter O. Krawec"
+    ],
+    "locator": "§IV, p. 18, paragraph ending “we leave the proof as an open problem.” §III.B, p. 12, paragraph beginning “Our next observation, and perhaps most interesting,” gives the two exceptional sets, the initial-state quantifier and the numerical test range.",
+    "path": "README.md",
+    "prior_credit": "Walter O. Krawec posed the conjecture in arXiv:1411.6298v1. TrureTuring’s cited Lean declaration refutes the full universal claim on a 12-cycle with a nonexceptional parameter in (0,1) and a basis coin whose limiting return probability exceeds 1/12.",
+    "revision": "5d10b5c29d833d8ce81eeed5890a0f7d02b6b9d5",
+    "sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7"
+  },
+  "source_digest": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7",
+  "sources": {
+    "README.md": {
+      "sha256": "ef80c9432e2dc263e8e5c8a62d9807b6ed172e25c637aa40c6a92e9adebc61d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology Matrix\n\nnoncomputable def KrawecRecycledCoin.angle (φ : ℝ) (i : Fin 2) : ℝ :=\n  if i = 0 then Real.pi / 4 else Real.pi * (1 + φ) / 4\n\n/-- The real coin matrix in equation (3), in the order down, up. -/\nnoncomputable def KrawecRecycledCoin.coin (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n\nnoncomputable def KrawecRecycledCoin.coinFlip {d : ℕ} (φ : ℝ)\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ∑ b : Fin 2,\n    (KrawecRecycledCoin.coin (KrawecRecycledCoin.angle φ c.1) c.2 b : ℂ) * ψ n (c.1, b)\n\n/-- The amplitude at a position after shifting is read from its predecessor. -/\ndef KrawecRecycledCoin.shift {d : ℕ}\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ψ (n + (if c.2 = 0 then 1 else -1)) c\n\ndef KrawecRecycledCoin.swap {d : ℕ}\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => ψ n (c.2, c.1)\n\nnoncomputable def KrawecRecycledCoin.U {d : ℕ} (φ : ℝ)\n    (ψ : ZMod d → Fin 2 × Fin 2 → ℂ) : ZMod d → Fin 2 × Fin 2 → ℂ :=\n  KrawecRecycledCoin.swap (KrawecRecycledCoin.shift (KrawecRecycledCoin.coinFlip φ ψ))\n\ndef KrawecRecycledCoin.initial {d : ℕ} (α : Fin 2 × Fin 2 → ℂ) :\n    ZMod d → Fin 2 × Fin 2 → ℂ :=\n  fun n c => if n = 0 then α c else 0\n\nnoncomputable def KrawecRecycledCoin.p {d : ℕ} (φ : ℝ) (α : Fin 2 × Fin 2 → ℂ)\n    (n : ZMod d) (t : ℕ) : ℝ :=\n  ∑ c : Fin 2 × Fin 2, Complex.normSq\n    (((KrawecRecycledCoin.U φ)^[t]) (KrawecRecycledCoin.initial (d := d) α) n c)\n\n/-- The finite Cesàro average in equation (8), over times 1 through T. -/\nnoncomputable def KrawecRecycledCoin.avg {d : ℕ} (φ : ℝ) (α : Fin 2 × Fin 2 → ℂ)\n    (n : ZMod d) (T : ℕ) : ℝ :=\n  (∑ t ∈ Finset.range T, KrawecRecycledCoin.p φ α n (t + 1)) / (T : ℝ)\n\ndef KrawecRecycledCoin.exceptional (d : ℕ) : Set ℝ :=\n  if 12 ∣ d then {0, 1, 2, 4, 5, 6} else {0, 2, 4, 6}\n\ndef KrawecRecycledCoin.unitCoin (α : Fin 2 × Fin 2 → ℂ) : Prop :=\n  (∑ c : Fin 2 × Fin 2, Complex.normSq (α c)) = 1\n\n/-- Krawec's uniformity conjecture in §III.B and §IV. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ φ : ℝ, φ ∈ Set.Ico 0 8 → φ ∉ KrawecRecycledCoin.exceptional d →\n      ∀ α : Fin 2 × Fin 2 → ℂ, KrawecRecycledCoin.unitCoin α →\n        ∀ n : ZMod d,\n          Filter.Tendsto (KrawecRecycledCoin.avg φ α n) Filter.atTop\n            (nhds (1 / (d : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "ba1983b2b09609e78b4711ea916976745acccf2117c71ee5cc52b64ca283df12"
+  },
+  "target_id": "proposition"
+}
